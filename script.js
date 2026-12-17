@@ -63,7 +63,7 @@
         },
         'Reinforcement Learning': {
             summary: 'Studied and practiced as part of B.Tech CSE (Specialization in AI & ML) curriculum and research.',
-            links: [{ label: 'Education', section: '#experience' }]
+            links: [{ label: 'Education', section: '#education' }]
         },
         'TensorFlow': {
             summary: 'Used for building and training CNN and Deep Learning architectures across agriculture and healthcare apps.',
@@ -91,7 +91,7 @@
         },
         'C++': {
             summary: 'Core systems and algorithmic problem-solving language during B.Tech Computer Science studies.',
-            links: [{ label: 'Education', section: '#experience' }]
+            links: [{ label: 'Education', section: '#education' }]
         },
         'Flask': {
             summary: 'Lightweight Python web framework for serving ML inference APIs and diagnostic web interfaces.',
@@ -175,41 +175,7 @@
     }
 
     // ----------------------------------------------------------------------
-    // 3. Theme Toggle (Dark / Light)
-    // ----------------------------------------------------------------------
-    const rootEl = document.documentElement;
-    const themeToggleBtn = $('#themeToggle');
-
-    function setTheme(theme) {
-        rootEl.setAttribute('data-theme', theme);
-        try {
-            localStorage.setItem('kk-portfolio-theme', theme);
-        } catch {
-            // ignore storage restriction
-        }
-    }
-
-    (function initTheme() {
-        try {
-            const saved = localStorage.getItem('kk-portfolio-theme');
-            if (saved === 'light' || saved === 'dark') {
-                setTheme(saved);
-            }
-        } catch {
-            // default dark
-        }
-    })();
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            setTheme(next);
-            showToast(`Switched to ${next === 'dark' ? 'Midnight Sapphire' : 'Studio Azure'} theme`);
-        });
-    }
-
-    // ----------------------------------------------------------------------
-    // 4. Mobile Drawer & Smooth Nav + Scroll Progress + Active Link
+    // 3. Mobile Drawer & Smooth Nav + Scroll Progress + Active Link
     // ----------------------------------------------------------------------
     const mobileMenuBtn = $('#mobileMenuBtn');
     const mobileDrawer = $('#mobileDrawer');
@@ -247,7 +213,7 @@
 
     const scrollProgressEl = $('#scrollProgress');
     const navLinks = $$('.nav-link');
-    const sections = ['about', 'projects', 'experience', 'skills', 'contact']
+    const sections = ['about', 'projects', 'experience', 'education', 'skills', 'contact']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
@@ -377,12 +343,9 @@
 
         function draw() {
             ctx.clearRect(0, 0, width, height);
-            const isLight = rootEl.getAttribute('data-theme') === 'light';
-            const nodeColors = isLight
-                ? ['rgba(37, 99, 235, 0.45)', 'rgba(99, 102, 241, 0.45)']
-                : ['rgba(56, 189, 248, 0.5)', 'rgba(129, 140, 248, 0.5)'];
-            const lineBase = isLight ? '37, 99, 235' : '56, 189, 248';
-            const cursorLine = isLight ? '99, 102, 241' : '129, 140, 248';
+            const nodeColor = 'rgba(37, 99, 235, 0.25)';
+            const lineBase = '100, 116, 139';
+            const cursorLine = '37, 99, 235';
 
             for (let i = 0; i < nodes.length; i++) {
                 const n = nodes[i];
@@ -393,7 +356,7 @@
 
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                ctx.fillStyle = nodeColors[i % 2];
+                ctx.fillStyle = nodeColor;
                 ctx.fill();
 
                 for (let j = i + 1; j < nodes.length; j++) {
@@ -405,7 +368,7 @@
                         ctx.beginPath();
                         ctx.moveTo(n.x, n.y);
                         ctx.lineTo(m.x, m.y);
-                        ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 130) * 0.22})`;
+                        ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 130) * 0.18})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -418,8 +381,8 @@
                     ctx.beginPath();
                     ctx.moveTo(n.x, n.y);
                     ctx.lineTo(mouse.x, mouse.y);
-                    ctx.strokeStyle = `rgba(${cursorLine}, ${(1 - mdist / 165) * 0.42})`;
-                    ctx.lineWidth = 1.3;
+                    ctx.strokeStyle = `rgba(${cursorLine}, ${(1 - mdist / 165) * 0.3})`;
+                    ctx.lineWidth = 1.2;
                     ctx.stroke();
                 }
             }
@@ -499,22 +462,8 @@
     });
 
     // ----------------------------------------------------------------------
-    // 10. Timeline Filter & Xebia Lifecycle Stepper
+    // 10. Xebia Internship Lifecycle Stepper
     // ----------------------------------------------------------------------
-    const timelineFilterBtns = $$('[data-timeline-filter]');
-    const timelineCards = $$('.timeline-card');
-
-    timelineFilterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const kind = btn.dataset.timelineFilter;
-            timelineFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
-            timelineCards.forEach(card => {
-                const show = kind === 'all' || card.dataset.timelineType === kind;
-                card.classList.toggle('hidden-card', !show);
-            });
-        });
-    });
-
     const lcSteps = $$('.lc-step');
     const lcDetail = $('#lcDetail');
     lcSteps.forEach(step => {
@@ -744,30 +693,30 @@
             const p = PHASES[phase];
             if (!svg || !readout) return;
             const zonesMarkup = showZones
-                ? `<rect x="20" y="16" width="90" height="138" fill="rgba(34,211,238,0.06)"/>
-                   <rect x="110" y="16" width="100" height="138" fill="rgba(16,185,129,0.06)"/>
-                   <rect x="210" y="16" width="90" height="138" fill="rgba(245,158,11,0.06)"/>`
+                ? `<rect x="20" y="16" width="90" height="138" fill="rgba(37,99,235,0.06)"/>
+                   <rect x="110" y="16" width="100" height="138" fill="rgba(5,150,105,0.06)"/>
+                   <rect x="210" y="16" width="90" height="138" fill="rgba(217,119,6,0.06)"/>`
                 : '';
             const vecMarkup = showVectors
                 ? p.vectors.map(([x1, y1, x2, y2]) =>
-                    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 3"/>`
+                    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3"/>`
                 ).join('')
                 : '';
             const playersA = p.teamA.map(([x, y]) =>
-                `<rect x="${x - 8}" y="${y - 10}" width="16" height="20" rx="3" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
-                 <circle cx="${x}" cy="${y}" r="4" fill="#22d3ee"/>`
+                `<rect x="${x - 8}" y="${y - 10}" width="16" height="20" rx="3" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+                 <circle cx="${x}" cy="${y}" r="4" fill="#2563eb"/>`
             ).join('');
             const playersB = p.teamB.map(([x, y]) =>
-                `<rect x="${x - 8}" y="${y - 10}" width="16" height="20" rx="3" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
-                 <circle cx="${x}" cy="${y}" r="4" fill="#f59e0b"/>`
+                `<rect x="${x - 8}" y="${y - 10}" width="16" height="20" rx="3" fill="none" stroke="#d97706" stroke-width="1.4"/>
+                 <circle cx="${x}" cy="${y}" r="4" fill="#d97706"/>`
             ).join('');
 
             svg.innerHTML = `
-                <rect x="10" y="10" width="300" height="150" rx="8" fill="rgba(9,9,11,0.65)" stroke="rgba(255,255,255,0.14)"/>
+                <rect x="10" y="10" width="300" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
                 ${zonesMarkup}
-                <rect x="20" y="16" width="280" height="138" fill="none" stroke="rgba(16,185,129,0.4)" stroke-width="1.2"/>
-                <line x1="160" y1="16" x2="160" y2="154" stroke="rgba(16,185,129,0.4)" stroke-width="1.2"/>
-                <circle cx="160" cy="85" r="22" fill="none" stroke="rgba(16,185,129,0.4)" stroke-width="1.2"/>
+                <rect x="20" y="16" width="280" height="138" fill="none" stroke="rgba(5,150,105,0.45)" stroke-width="1.2"/>
+                <line x1="160" y1="16" x2="160" y2="154" stroke="rgba(5,150,105,0.45)" stroke-width="1.2"/>
+                <circle cx="160" cy="85" r="22" fill="none" stroke="rgba(5,150,105,0.45)" stroke-width="1.2"/>
                 ${vecMarkup}
                 ${playersA}
                 ${playersB}
@@ -1007,7 +956,8 @@
     const COMMANDS = [
         { title: 'Go to About & Summary', cat: 'Section', run: () => location.assign('#about') },
         { title: 'Go to Key AI Projects', cat: 'Section', run: () => location.assign('#projects') },
-        { title: 'Go to Experience & Education', cat: 'Section', run: () => location.assign('#experience') },
+        { title: 'Go to Work Experience', cat: 'Section', run: () => location.assign('#experience') },
+        { title: 'Go to Academic Education', cat: 'Section', run: () => location.assign('#education') },
         { title: 'Go to Technical Skills', cat: 'Section', run: () => location.assign('#skills') },
         { title: 'Go to Contact', cat: 'Section', run: () => location.assign('#contact') },
         { title: 'Launch ZeaMedic Diagnostics Demo', cat: 'Interactive Demo', run: () => openProjectModal('zeamedic') },
@@ -1017,8 +967,7 @@
         { title: 'Copy Email (karankumawat640@gmail.com)', cat: 'Contact', run: () => copyToClipboard('karankumawat640@gmail.com', 'Email address') },
         { title: 'Copy Phone (+91 6376893780)', cat: 'Contact', run: () => copyToClipboard('+91 6376893780', 'Phone number') },
         { title: 'Open GitHub Profile (Karankumawa)', cat: 'External', run: () => window.open('https://github.com/Karankumawa', '_blank', 'noopener,noreferrer') },
-        { title: 'Open LinkedIn Profile', cat: 'External', run: () => window.open('https://www.linkedin.com/in/karan-kumawat-066b9324b', '_blank', 'noopener,noreferrer') },
-        { title: 'Toggle Dark / Light Theme', cat: 'Preference', run: () => themeToggleBtn && themeToggleBtn.click() }
+        { title: 'Open LinkedIn Profile', cat: 'External', run: () => window.open('https://www.linkedin.com/in/karan-kumawat-066b9324b', '_blank', 'noopener,noreferrer') }
     ];
 
     let filteredCommands = COMMANDS.slice();
