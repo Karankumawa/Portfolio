@@ -1,268 +1,1062 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karan | Portfolio</title>
+    <title>Karan Kumawat — AI &amp; ML Engineer Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Karan Kumawat, B.Tech Computer Science (AI & ML) specialist building Deep Learning, Computer Vision, and Generative AI / LLM applications.">
+    <meta property="og:title" content="Karan Kumawat — AI & ML Engineer">
+    <meta property="og:description"
+        content="Explore Karan Kumawat's AI/ML projects, Xebia internship experience, technical stack, and interactive architecture demos.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1222'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='url(%23g)' font-family='monospace' font-weight='700' font-size='26'%3EKK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="logo">Karan's Portfolio</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Glow & Grid -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+        <nav class="nav-container" aria-label="Primary Navigation">
+            <a href="#home" class="brand" aria-label="Karan Kumawat Home">
+                <span class="brand-mark">KK</span>
+                <span class="brand-text">karan<span class="accent">.ai</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="cmd-trigger" id="openCmdPalette" aria-label="Open Command Palette">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span class="cmd-label">Search</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme"
+                    title="Toggle Dark / Light Theme">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary nav-resume">
+                    <span>Resume</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn"
+                    aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </nav>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#projects" class="mobile-link">Projects</a>
+            <a href="#experience" class="mobile-link">Experience &amp; Education</a>
+            <a href="#skills" class="mobile-link">Skills</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <div class="mobile-drawer-actions">
+                <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-primary">Download Resume PDF</a>
+                <button type="button" class="btn btn-ghost" id="mobileViewResume">Preview Resume</button>
+            </div>
+        </div>
     </header>
 
     <main>
-        <section id="home" class="hero">
-            <div class="hero-text">
-                <div class="text-gray">Hi, I am <span class="purple">Karan Kumawat</span></div>
-                <div>A passionate</div>
-                <span id="element"></span>
-                <div class="buttons">
-                    <button class="btn">Download Resume</button>
-                    <button class="btn btn-outline">Visit GitHub</button>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero-section">
+            <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="status-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Open to AI Engineer Roles &middot; Rajsamand, Rajasthan, India</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Karan Kumawat
+                        <span class="hero-role-line">
+                            Building <span class="role-rotator" id="roleRotator">Intelligent AI Systems</span><span
+                                class="cursor-caret" aria-hidden="true">|</span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-summary">
+                        Computer Science graduate specializing in <strong>Artificial Intelligence &amp; Machine Learning</strong>
+                        with hands-on experience in Deep Learning, Computer Vision (CNNs), and Large Language Models (LLMs)
+                        &mdash; shipping intelligent applications from CNN leaf diagnostics to end-to-end risk prediction.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore AI Projects</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Download Resume</span>
+                        </a>
+                        <button type="button" class="btn btn-ghost" id="openResumeModal">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            <span>Preview PDF</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-social-row">
+                        <a href="https://github.com/Karankumawa" target="_blank" rel="noopener noreferrer"
+                            class="social-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                            <span>GitHub / Karankumawa</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/karan-kumawat-066b9324b" target="_blank"
+                            rel="noopener noreferrer" class="social-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <button type="button" class="social-pill copy-btn" data-copy="karankumawat640@gmail.com"
+                            data-label="Email address">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>karankumawat640@gmail.com</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-image">
-                <img src="pg.jpg" alt="Karan's Profile">
+
+                <!-- Interactive Engineer Telemetry Card -->
+                <aside class="hero-card reveal" aria-label="Engineer Model Card">
+                    <div class="model-card-header">
+                        <div class="window-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="mono-label">karan_kumawat.profile</span>
+                        <span class="badge-live">v2026</span>
+                    </div>
+
+                    <div class="model-card-tabs" role="tablist" aria-label="Profile Inspector Tabs">
+                        <button type="button" class="mc-tab active" role="tab" aria-selected="true"
+                            data-mc-tab="spec">Overview</button>
+                        <button type="button" class="mc-tab" role="tab" aria-selected="false"
+                            data-mc-tab="focus">AI Focus</button>
+                        <button type="button" class="mc-tab" role="tab" aria-selected="false"
+                            data-mc-tab="contact">Connect</button>
+                    </div>
+
+                    <div class="model-card-body">
+                        <div class="mc-panel active" data-mc-panel="spec">
+                            <div class="spec-grid">
+                                <div class="spec-item">
+                                    <span class="spec-key">DEGREE</span>
+                                    <span class="spec-val">B.Tech CSE (AI &amp; ML)</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-key">INSTITUTION</span>
+                                    <span class="spec-val">SPSU, Udaipur</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-key">TIMELINE</span>
+                                    <span class="spec-val mono">07/2022 &ndash; 06/2026</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-key">INTERNSHIP</span>
+                                    <span class="spec-val">Xebia IT Architects</span>
+                                </div>
+                            </div>
+
+                            <div class="telemetry-stats">
+                                <div class="stat-box">
+                                    <span class="stat-num">3</span>
+                                    <span class="stat-label">Key AI Systems</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-num">CV + LLM</span>
+                                    <span class="stat-label">Core Domain</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-num">Py / C++</span>
+                                    <span class="stat-label">Languages</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mc-panel" data-mc-panel="focus">
+                            <ul class="focus-checklist">
+                                <li>
+                                    <span class="focus-tag">CNN</span>
+                                    <div>
+                                        <strong>Computer Vision Pipelines</strong>
+                                        <p>Disease classification &amp; visual player tracking algorithms</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="focus-tag">LLM</span>
+                                    <div>
+                                        <strong>Generative AI &amp; LLMs</strong>
+                                        <p>Automated diagnostic reporting &amp; sentiment analysis</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="focus-tag">APP</span>
+                                    <div>
+                                        <strong>Full-Stack ML Deployment</strong>
+                                        <p>Flask, Streamlit, MongoDB Atlas &amp; Render deployments</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mc-panel" data-mc-panel="contact">
+                            <div class="quick-connect-list">
+                                <div class="qc-row">
+                                    <span class="qc-label">Email</span>
+                                    <button type="button" class="qc-copy copy-btn" data-copy="karankumawat640@gmail.com"
+                                        data-label="Email">
+                                        <span>karankumawat640@gmail.com</span>
+                                        <span class="qc-action">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="qc-row">
+                                    <span class="qc-label">Phone</span>
+                                    <button type="button" class="qc-copy copy-btn" data-copy="+91 6376893780"
+                                        data-label="Phone number">
+                                        <span>+91 6376893780</span>
+                                        <span class="qc-action">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="qc-row">
+                                    <span class="qc-label">Location</span>
+                                    <span class="qc-val">Rajsamand, Rajasthan, IN</span>
+                                </div>
+                                <div class="qc-row">
+                                    <span class="qc-label">Shortcuts</span>
+                                    <button type="button" class="qc-copy" id="cardCmdBtn">
+                                        <span>Open Command Palette</span>
+                                        <kbd>Ctrl K</kbd>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </section>
 
-        <hr>
+        <!-- ABOUT / SUMMARY SECTION -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">01 / PROFILE</span>
+                    <h2 class="section-title">Engineering Intelligence from Research to Deployment</h2>
+                </div>
 
-        <section id="experience">
-            <div class="experience-header">
-                <span class="text-gray">My Career Journey</span>
-                <h2>Work Experience</h2>
-            </div>
-
-            <div class="timeline">
-             
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">March 2026 - Present</span>
-                        <h3 class="timeline-title">Research Analyst</h3>
-                        <span class="timeline-company">Arcgate llm company Udaipur</span>
-                        <p class="timeline-desc">
-                            Currently working as a Research Analyst at Arcgate, where I am involved in analyzing large datasets to extract insights and support decision-making processes. My role includes data collection, cleaning, and visualization, as well as collaborating with cross-functional teams to develop data-driven strategies. This position has allowed me to further develop my analytical skills and gain experience in the field of data science and research.
+                <div class="about-grid">
+                    <div class="about-statement glass-panel reveal">
+                        <p class="lead-quote">
+                            &ldquo;Dedicated Computer Science student specializing in Artificial Intelligence and Machine
+                            Learning, with hands-on experience in Deep Learning, Computer Vision, and Large Language
+                            Models (LLMs). Proven ability to build, train, and deploy intelligent applications&mdash;from
+                            CNN-based disease detection to LLM-powered sentiment analysis. Passionate about solving
+                            complex problems and seeking to leverage my technical skills in an AI Engineer role to drive
+                            impactful innovation.&rdquo;
                         </p>
+                        <div class="about-meta-row">
+                            <span class="meta-chip">B.Tech CSE (AI &amp; ML)</span>
+                            <span class="meta-chip">Xebia AI/ML Intern Alum</span>
+                            <span class="meta-chip">Python &amp; C++</span>
+                        </div>
+                    </div>
+
+                    <div class="pillars-grid reveal">
+                        <article class="pillar-card">
+                            <div class="pillar-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </div>
+                            <h3>Computer Vision</h3>
+                            <p>Building Convolutional Neural Networks (CNNs) and visual tracking pipelines for plant pathology
+                                diagnostics and tactical sports analysis.</p>
+                        </article>
+
+                        <article class="pillar-card">
+                            <div class="pillar-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"></path>
+                                    <path d="M16 14a4 4 0 0 1 4 4v2H4v-2a4 4 0 0 1 4-4h8Z"></path>
+                                    <path d="M22 12h-2"></path>
+                                    <path d="M4 12H2"></path>
+                                </svg>
+                            </div>
+                            <h3>Generative AI &amp; LLMs</h3>
+                            <p>Integrating Generative AI and LLM capabilities to transform raw predictions into structured,
+                                actionable diagnostic reports and sentiment insights.</p>
+                        </article>
+
+                        <article class="pillar-card">
+                            <div class="pillar-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Full-Stack ML Delivery</h3>
+                            <p>Connecting data preprocessing, TensorFlow/Scikit-learn models, and interactive Flask or
+                                Streamlit interfaces backed by MongoDB Atlas and Render.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header section-header-row reveal">
+                    <div>
+                        <span class="section-eyebrow">02 / KEY AI PROJECTS</span>
+                        <h2 class="section-title">Interactive AI &amp; ML Case Studies</h2>
+                        <p class="section-subtitle">Inspect architecture workflows, resume highlights, and interactive
+                            frontend simulations for each system.</p>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+                        <button type="button" class="filter-pill active" data-project-filter="all">All (3)</button>
+                        <button type="button" class="filter-pill" data-project-filter="cv">Computer Vision</button>
+                        <button type="button" class="filter-pill" data-project-filter="genai">Generative AI</button>
+                        <button type="button" class="filter-pill" data-project-filter="ml">Healthcare &amp; ML</button>
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">June 2025 - July 2025</span>
-                        <h3 class="timeline-title">AIML Intern</h3>
-                        <span class="timeline-company">Xebia It Architects Pvt. Ltd</span>
-                        <p class="timeline-desc">
-                            Brief internship focused on AI/ML projects. Gained hands-on experience with machine learning algorithms, data preprocessing, and model training. Contributed to a project that involved building a simple predictive model using Python and scikit-learn, which sparked my interest in data-driven development and AI technologies.
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Project 1: ZeaMedic Diagnostics -->
+                    <article class="project-card reveal" data-categories="cv genai" data-project-id="zeamedic">
+                        <div class="project-visual visual-zeamedic">
+                            <div class="visual-hud">
+                                <span class="hud-badge">CNN + GEN-AI</span>
+                                <span class="hud-date">Jan 2026 &ndash; Mar 2026</span>
+                            </div>
+                            <!-- Interactive Mini Leaf Scanner Graphic -->
+                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="16" y="16" width="328" height="138" rx="10" fill="rgba(9,9,11,0.55)"
+                                    stroke="rgba(34,211,238,0.22)" />
+                                <!-- Grid lines -->
+                                <path d="M16 62H344M16 108H344M125 16V154M235 16V154" stroke="rgba(255,255,255,0.05)" />
+                                <!-- Stylized Maize Leaf -->
+                                <path d="M52 124C72 78 122 48 182 44C160 88 118 122 52 124Z"
+                                    fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.8" />
+                                <path d="M56 122C98 92 138 68 176 48" stroke="#34d399" stroke-width="1.2"
+                                    stroke-dasharray="3 3" />
+                                <!-- Detection Box -->
+                                <rect x="96" y="54" width="62" height="46" rx="4" stroke="#22d3ee" stroke-width="1.5"
+                                    stroke-dasharray="4 3" />
+                                <circle cx="127" cy="77" r="6" fill="rgba(245,158,11,0.35)" stroke="#f59e0b"
+                                    stroke-width="1.5" />
+                                <!-- Flow arrows to GenAI Report -->
+                                <path d="M188 85H222" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <rect x="228" y="42" width="100" height="86" rx="6" fill="rgba(17,17,22,0.9)"
+                                    stroke="rgba(34,211,238,0.35)" />
+                                <rect x="238" y="54" width="52" height="6" rx="3" fill="#22d3ee" />
+                                <rect x="238" y="68" width="78" height="4" rx="2" fill="rgba(255,255,255,0.35)" />
+                                <rect x="238" y="78" width="68" height="4" rx="2" fill="rgba(255,255,255,0.25)" />
+                                <rect x="238" y="92" width="74" height="4" rx="2" fill="rgba(16,185,129,0.5)" />
+                                <rect x="238" y="102" width="60" height="4" rx="2" fill="rgba(16,185,129,0.35)" />
+                                <rect x="238" y="112" width="44" height="6" rx="3" fill="rgba(245,158,11,0.6)" />
+                            </svg>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-title-row">
+                                <h3>ZeaMedic Diagnostics</h3>
+                                <span class="project-subtitle">AI Leaf Disease Detection System</span>
+                            </div>
+                            <p class="project-desc">
+                                Computer Vision system using Convolutional Neural Networks (CNNs) to detect and classify
+                                corn &amp; maize leaf diseases, paired with Generative AI diagnostic reports and
+                                treatment plans.
+                            </p>
+
+                            <ul class="project-bullets">
+                                <li>CNN-based disease classification pipeline for corn and maize crops</li>
+                                <li>Automated Generative AI diagnostic summaries &amp; treatment guidance</li>
+                                <li>End-to-end preprocessing, training, and evaluation workflows</li>
+                            </ul>
+
+                            <div class="tech-pills">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">TensorFlow/Keras</span>
+                                <span class="tech-pill">Generative AI</span>
+                                <span class="tech-pill">Computer Vision</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-sm btn-primary open-project-modal"
+                                    data-project="zeamedic">
+                                    <span>Interactive Demo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <a href="https://github.com/Karankumawa/ZeaMedic-Diagnostics" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                                    <span>GitHub</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: AI-Powered Sports Analytics -->
+                    <article class="project-card reveal" data-categories="cv ml" data-project-id="sports">
+                        <div class="project-visual visual-sports">
+                            <div class="visual-hud">
+                                <span class="hud-badge">CV TRACKING</span>
+                                <span class="hud-date">Aug 2025 &ndash; Dec 2025</span>
+                            </div>
+                            <!-- Interactive Pitch Tracking Graphic -->
+                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="16" y="16" width="328" height="138" rx="10" fill="rgba(9,9,11,0.55)"
+                                    stroke="rgba(34,211,238,0.22)" />
+                                <!-- Pitch markings -->
+                                <rect x="34" y="28" width="292" height="114" rx="4" stroke="rgba(16,185,129,0.3)"
+                                    stroke-width="1.2" />
+                                <line x1="180" y1="28" x2="180" y2="142" stroke="rgba(16,185,129,0.3)"
+                                    stroke-width="1.2" />
+                                <circle cx="180" cy="85" r="22" stroke="rgba(16,185,129,0.3)" stroke-width="1.2" />
+                                <!-- Movement trajectories -->
+                                <path d="M88 64Q122 50 156 68" stroke="#22d3ee" stroke-width="1.5"
+                                    stroke-dasharray="4 3" />
+                                <path d="M214 102Q248 90 272 68" stroke="#f59e0b" stroke-width="1.5"
+                                    stroke-dasharray="4 3" />
+                                <!-- Tracked player nodes -->
+                                <rect x="148" y="57" width="18" height="22" rx="3" stroke="#22d3ee" stroke-width="1.6" />
+                                <circle cx="157" cy="68" r="4" fill="#22d3ee" />
+                                <rect x="79" y="53" width="18" height="22" rx="3" stroke="#22d3ee" stroke-width="1.4"
+                                    opacity="0.7" />
+                                <circle cx="88" cy="64" r="3.5" fill="#22d3ee" opacity="0.7" />
+                                <rect x="205" y="91" width="18" height="22" rx="3" stroke="#f59e0b" stroke-width="1.6" />
+                                <circle cx="214" cy="102" r="4" fill="#f59e0b" />
+                                <rect x="263" y="57" width="18" height="22" rx="3" stroke="#f59e0b" stroke-width="1.4"
+                                    opacity="0.7" />
+                                <circle cx="272" cy="68" r="3.5" fill="#f59e0b" opacity="0.7" />
+                            </svg>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-title-row">
+                                <h3>AI-Powered Sports Analytics</h3>
+                                <span class="project-subtitle">Tactical Computer Vision &amp; Player Tracking</span>
+                            </div>
+                            <p class="project-desc">
+                                Collaborative sports analytics system leveraging Computer Vision and visual tracking
+                                algorithms to analyze player positioning, movement dynamics, and tactical formations.
+                            </p>
+
+                            <ul class="project-bullets">
+                                <li>Visual tracking algorithms for player positioning &amp; movement vectors</li>
+                                <li>Deep Learning &amp; Computer Vision pipeline for tactical analysis</li>
+                                <li>Co-authored technical outlines, video scripts, and presentation assets</li>
+                            </ul>
+
+                            <div class="tech-pills">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Computer Vision</span>
+                                <span class="tech-pill">Deep Learning</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-sm btn-primary open-project-modal"
+                                    data-project="sports">
+                                    <span>Interactive Demo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <a href="https://github.com/Karankumawa/AI-Powered-Sports-Analytics" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                                    <span>GitHub</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Mental Health Prediction -->
+                    <article class="project-card reveal" data-categories="ml" data-project-id="mental">
+                        <div class="project-visual visual-mental">
+                            <div class="visual-hud">
+                                <span class="hud-badge">STREAMLIT + DL</span>
+                                <span class="hud-date">June 2025 &ndash; July 2025</span>
+                            </div>
+                            <!-- Interactive ML Risk Inference Graphic -->
+                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="16" y="16" width="328" height="138" rx="10" fill="rgba(9,9,11,0.55)"
+                                    stroke="rgba(34,211,238,0.22)" />
+                                <!-- Input sliders -->
+                                <rect x="36" y="42" width="102" height="14" rx="7" fill="rgba(255,255,255,0.06)" />
+                                <rect x="36" y="42" width="68" height="14" rx="7" fill="rgba(34,211,238,0.45)" />
+                                <circle cx="104" cy="49" r="6" fill="#22d3ee" />
+                                <rect x="36" y="74" width="102" height="14" rx="7" fill="rgba(255,255,255,0.06)" />
+                                <rect x="36" y="74" width="46" height="14" rx="7" fill="rgba(16,185,129,0.45)" />
+                                <circle cx="82" cy="81" r="6" fill="#10b981" />
+                                <rect x="36" y="106" width="102" height="14" rx="7" fill="rgba(255,255,255,0.06)" />
+                                <rect x="36" y="106" width="84" height="14" rx="7" fill="rgba(245,158,11,0.45)" />
+                                <circle cx="120" cy="113" r="6" fill="#f59e0b" />
+                                <!-- Neural nodes -->
+                                <circle cx="185" cy="54" r="6" stroke="#22d3ee" stroke-width="1.5" />
+                                <circle cx="185" cy="85" r="6" stroke="#22d3ee" stroke-width="1.5" />
+                                <circle cx="185" cy="116" r="6" stroke="#22d3ee" stroke-width="1.5" />
+                                <path d="M138 49L179 54M138 81L179 85M138 113L179 116M191 54L235 85M191 85L235 85M191 116L235 85"
+                                    stroke="rgba(34,211,238,0.4)" stroke-width="1.2" />
+                                <!-- Risk gauge card -->
+                                <rect x="235" y="42" width="90" height="86" rx="8" fill="rgba(17,17,22,0.9)"
+                                    stroke="rgba(16,185,129,0.4)" />
+                                <path d="M253 96A27 27 0 0 1 307 96" stroke="rgba(255,255,255,0.12)" stroke-width="7"
+                                    stroke-linecap="round" />
+                                <path d="M253 96A27 27 0 0 1 286 70" stroke="#10b981" stroke-width="7"
+                                    stroke-linecap="round" />
+                                <rect x="255" y="109" width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.45)" />
+                            </svg>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-title-row">
+                                <h3>Mental Health Prediction</h3>
+                                <span class="project-subtitle">AI Risk Assessment Web Application</span>
+                            </div>
+                            <p class="project-desc">
+                                Interactive Streamlit web application powered by Scikit-learn and TensorFlow models to
+                                assess mental health risk from survey responses and demographic inputs.
+                            </p>
+
+                            <ul class="project-bullets">
+                                <li>Interactive Streamlit UI for real-time survey &amp; demographic assessment</li>
+                                <li>Combined classical ML (Scikit-learn) and Deep Learning (TensorFlow) models</li>
+                                <li>Clean data preprocessing and structured risk tier output</li>
+                            </ul>
+
+                            <div class="tech-pills">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Streamlit</span>
+                                <span class="tech-pill">Scikit-learn</span>
+                                <span class="tech-pill">TensorFlow</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-sm btn-primary open-project-modal"
+                                    data-project="mental">
+                                    <span>Interactive Demo</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <a href="https://github.com/Karankumawa/mental-health-prediction" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                                    <span>GitHub</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & EDUCATION SECTION -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header section-header-row reveal">
+                    <div>
+                        <span class="section-eyebrow">03 / EXPERIENCE &amp; EDUCATION</span>
+                        <h2 class="section-title">Career &amp; Academic Journey</h2>
+                        <p class="section-subtitle">Industry internship experience and specialized computer science
+                            education in AI &amp; ML.</p>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter timeline">
+                        <button type="button" class="filter-pill active" data-timeline-filter="all">All</button>
+                        <button type="button" class="filter-pill" data-timeline-filter="experience">Experience</button>
+                        <button type="button" class="filter-pill" data-timeline-filter="education">Education</button>
+                    </div>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <!-- Experience Item -->
+                    <article class="timeline-card reveal" data-timeline-type="experience">
+                        <div class="timeline-badge-row">
+                            <span class="timeline-kind kind-exp">EXPERIENCE</span>
+                            <span class="timeline-date">June 2025 &ndash; July 2025</span>
+                        </div>
+                        <div class="timeline-head">
+                            <div>
+                                <h3>AI/ML Intern</h3>
+                                <p class="timeline-org">Xebia IT Architects Pvt Ltd</p>
+                            </div>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Completed a competitive AI/ML internship, gaining hands-on experience across the machine
+                                learning lifecycle from data preprocessing to model evaluation.</li>
+                            <li>Researched and implemented innovative AI-driven models to solve practical industry
+                                challenges, ensuring robust performance and scalability.</li>
+                            <li>Collaborated effectively within a team to meet complex project objectives while
+                                maintaining high standards for code quality and documentation.</li>
+                        </ul>
+
+                        <!-- Interactive Lifecycle Inspector inside Experience Card -->
+                        <div class="lifecycle-box">
+                            <div class="lifecycle-tabs" role="tablist" aria-label="Internship ML Lifecycle">
+                                <button type="button" class="lc-step active" data-lc="0">01. Data Prep</button>
+                                <button type="button" class="lc-step" data-lc="1">02. Model Research</button>
+                                <button type="button" class="lc-step" data-lc="2">03. Evaluation &amp; Collab</button>
+                            </div>
+                            <p class="lc-detail" id="lcDetail">
+                                Cleaned, transformed, and structured raw datasets to establish reliable training &amp;
+                                validation pipelines across the ML lifecycle.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Education Item 1 -->
+                    <article class="timeline-card reveal" data-timeline-type="education">
+                        <div class="timeline-badge-row">
+                            <span class="timeline-kind kind-edu">EDUCATION</span>
+                            <span class="timeline-date">07/2022 &ndash; 06/2026</span>
+                        </div>
+                        <div class="timeline-head">
+                            <div>
+                                <h3>B. Tech in Computer Science (Specialization in AI &amp; ML)</h3>
+                                <p class="timeline-org">Sir Padampat Singhania University, Udaipur, IN</p>
+                            </div>
+                        </div>
+                        <p class="timeline-note">
+                            Undergraduate degree focused on Artificial Intelligence, Deep Learning, Computer Vision,
+                            Reinforcement Learning, and core Computer Science foundations.
                         </p>
-                    </div>
-                </div>
+                    </article>
 
-            </div>
-        </section>
-
-        <hr>
-
-        <section id="projects">
-            <div class="projects-header">
-                <span class="text-gray">Browse my recent</span>
-                <h2>Projects</h2>
-            </div>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <img src="developer.png" alt="ZeaMedic Diagnostics">
-                    <div class="project-info">
-                        <h3>ZeaMedic Diagnostics</h3>
-                        <p>AI-powered diagnostic web and ML application designed to help farmers quickly identify corn leaf diseases with Gemini AI treatment plans.</p>
-                        <div class="skill-tags" style="margin-bottom: 15px;">
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">Python</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">TensorFlow</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">Gemini AI</span>
+                    <!-- Education Item 2 -->
+                    <article class="timeline-card reveal" data-timeline-type="education">
+                        <div class="timeline-badge-row">
+                            <span class="timeline-kind kind-edu">EDUCATION</span>
+                            <span class="timeline-date">06/2021 &ndash; 06/2022</span>
                         </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank">Live Demo ↗</a>
-                            <a href="#" target="_blank">GitHub ↗</a>
+                        <div class="timeline-head">
+                            <div>
+                                <h3>Senior Secondary Examination (Class 12)</h3>
+                                <p class="timeline-org">Nav Prabhat Pub. Se. Sec. School, Rajsamand, IN</p>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="developer.png" alt="M.K. Store">
-                    <div class="project-info">
-                        <h3>M.K. Store</h3>
-                        <p>A sleek and responsive e-commerce website designed for seamless online shopping experiences. Built with a focus on modern UI/UX and performance.</p>
-                        <div class="skill-tags" style="margin-bottom: 15px;">
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">ReactJS</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">TailwindCSS</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">NodeJS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank">Live Demo ↗</a>
-                            <a href="#" target="_blank">GitHub ↗</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="developer.png" alt="MindFlow App">
-                    <div class="project-info">
-                        <h3>MindFlow App</h3>
-                        <p>An AI-powered web application using Streamlit and Machine Learning to assess mental health risks based on user inputs.</p>
-                        <div class="skill-tags" style="margin-bottom: 15px;">
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">Streamlit</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">Machine Learning</span>
-                            <span class="skill-tag" style="font-size: 0.75rem; padding: 4px 10px;">Python</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank">Live Demo ↗</a>
-                            <a href="#" target="_blank">GitHub ↗</a>
-                        </div>
-                    </div>
+                        <p class="timeline-note">
+                            Completed senior secondary schooling in Rajsamand, Rajasthan.
+                        </p>
+                    </article>
                 </div>
             </div>
         </section>
 
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header section-header-row reveal">
+                    <div>
+                        <span class="section-eyebrow">04 / TECHNICAL SKILLS</span>
+                        <h2 class="section-title">Interactive Technical Toolkit</h2>
+                        <p class="section-subtitle">Search or click any skill to see where it is applied across projects
+                            and experience.</p>
+                    </div>
 
-        <hr>
-        <section id="skills">
-            <div class="skills-header">
-                <span class="text-gray">My technical toolkit</span>
-                <h2>Skills & Expertise</h2>
-            </div>
-
-            <div class="skills-container">
-
-                <div class="skill-category">
-                    <h3>Frontend</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Tailwind CSS</span>
+                    <div class="skill-controls">
+                        <div class="skill-search-wrap">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="skillSearch" placeholder="Filter skills (e.g. TensorFlow)..."
+                                aria-label="Filter technical skills">
+                        </div>
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3>Backend</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">REST APIs</span>
+                <div class="skills-category-tabs reveal" role="group" aria-label="Skill category filter">
+                    <button type="button" class="filter-pill active" data-skill-cat="all">All Categories</button>
+                    <button type="button" class="filter-pill" data-skill-cat="aiml">AI/ML &amp; Data Science</button>
+                    <button type="button" class="filter-pill" data-skill-cat="lang">Programming Languages</button>
+                    <button type="button" class="filter-pill" data-skill-cat="web">Web Dev &amp; Databases</button>
+                    <button type="button" class="filter-pill" data-skill-cat="tools">Tools &amp; Platforms</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <div class="skill-group reveal" data-cat="aiml">
+                        <div class="skill-group-head">
+                            <h3>AI/ML &amp; Data Science</h3>
+                            <span class="mono-count">9 skills</span>
+                        </div>
+                        <div class="skill-cloud">
+                            <button type="button" class="skill-chip" data-skill="Deep Learning">Deep Learning</button>
+                            <button type="button" class="skill-chip" data-skill="Computer Vision (CNNs)">Computer Vision (CNNs)</button>
+                            <button type="button" class="skill-chip" data-skill="Generative AI & LLMs">Generative AI &amp; LLMs</button>
+                            <button type="button" class="skill-chip" data-skill="Reinforcement Learning">Reinforcement Learning</button>
+                            <button type="button" class="skill-chip" data-skill="TensorFlow">TensorFlow</button>
+                            <button type="button" class="skill-chip" data-skill="Keras">Keras</button>
+                            <button type="button" class="skill-chip" data-skill="Scikit-learn">Scikit-learn</button>
+                            <button type="button" class="skill-chip" data-skill="Pandas">Pandas</button>
+                            <button type="button" class="skill-chip" data-skill="NumPy">NumPy</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal" data-cat="lang">
+                        <div class="skill-group-head">
+                            <h3>Programming Languages</h3>
+                            <span class="mono-count">2 skills</span>
+                        </div>
+                        <div class="skill-cloud">
+                            <button type="button" class="skill-chip" data-skill="Python">Python</button>
+                            <button type="button" class="skill-chip" data-skill="C++">C++</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal" data-cat="web">
+                        <div class="skill-group-head">
+                            <h3>Web Development &amp; Databases</h3>
+                            <span class="mono-count">4 skills</span>
+                        </div>
+                        <div class="skill-cloud">
+                            <button type="button" class="skill-chip" data-skill="Flask">Flask</button>
+                            <button type="button" class="skill-chip" data-skill="Streamlit">Streamlit</button>
+                            <button type="button" class="skill-chip" data-skill="HTML/CSS">HTML/CSS</button>
+                            <button type="button" class="skill-chip" data-skill="MongoDB">MongoDB</button>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal" data-cat="tools">
+                        <div class="skill-group-head">
+                            <h3>Tools &amp; Platforms</h3>
+                            <span class="mono-count">5 skills</span>
+                        </div>
+                        <div class="skill-cloud">
+                            <button type="button" class="skill-chip" data-skill="Git">Git</button>
+                            <button type="button" class="skill-chip" data-skill="GitHub">GitHub</button>
+                            <button type="button" class="skill-chip" data-skill="Render">Render</button>
+                            <button type="button" class="skill-chip" data-skill="MongoDB Atlas">MongoDB Atlas</button>
+                            <button type="button" class="skill-chip" data-skill="Responsive Design">Responsive Design</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3>Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Git / GitHub</span>
-                        <span class="skill-tag">VS Code</span>
+                <!-- Dynamic Skill Inspector Bar -->
+                <div class="skill-inspector glass-panel reveal" id="skillInspector" aria-live="polite">
+                    <div class="inspector-left">
+                        <span class="inspector-tag">SKILL INSPECTOR</span>
+                        <p id="skillInspectorText">Click any skill pill above to view where it has been applied.</p>
                     </div>
+                    <div class="inspector-links" id="skillInspectorLinks"></div>
                 </div>
-
-                <div class="skill-category">
-                    <h3>AIML</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">scikit-learn</span>
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">Data Analysis</span>
-                    </div>
-                </div>
-
             </div>
         </section>
 
-        <hr>
-
-        <section id="contact">
-            <div class="contact-header">
-                <span class="text-gray">Let's work together</span>
-                <h2>Get In Touch</h2>
-            </div>
-
-            <div class="contact-container">
-                <div class="contact-info">
-                    <div class="info-box">
-                        <h3>Email</h3>
-                        <p>karan.kumawat.e@gmail.com</p>
-                    </div>
-                    <div class="info-box">
-                        <h3>Phone</h3>
-                        <p>+91 637689....</p>
-                    </div>
-                    <div class="info-box">
-                        <h3>Location</h3>
-                        <p>Rajasthan, India</p>
-                    </div>
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">05 / GET IN TOUCH</span>
+                    <h2 class="section-title">Let&rsquo;s Build Impactful AI Together</h2>
+                    <p class="section-subtitle">Seeking AI Engineer opportunities, collaborations, and applied ML
+                        roles. Reach out directly or compose a message below.</p>
                 </div>
 
-                <form class="contact-form">
-                    <div class="input-group">
-                        <input type="text" placeholder="Your Name" required>
+                <div class="contact-grid">
+                    <div class="contact-cards reveal">
+                        <div class="contact-card">
+                            <div class="cc-top">
+                                <span class="cc-label">EMAIL</span>
+                                <button type="button" class="cc-copy copy-btn" data-copy="karankumawat640@gmail.com"
+                                    data-label="Email address">Copy</button>
+                            </div>
+                            <a href="mailto:karankumawat640@gmail.com" class="cc-value">karankumawat640@gmail.com</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="cc-top">
+                                <span class="cc-label">PHONE</span>
+                                <button type="button" class="cc-copy copy-btn" data-copy="+91 6376893780"
+                                    data-label="Phone number">Copy</button>
+                            </div>
+                            <a href="tel:+916376893780" class="cc-value">+91 6376893780</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="cc-top">
+                                <span class="cc-label">LOCATION</span>
+                            </div>
+                            <p class="cc-value">Rajsamand, Rajasthan, India</p>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="https://github.com/Karankumawa" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-secondary">
+                                GitHub &nearr;
+                            </a>
+                            <a href="https://www.linkedin.com/in/karan-kumawat-066b9324b" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-secondary">
+                                LinkedIn &nearr;
+                            </a>
+                            <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-ghost">
+                                Resume PDF &darr;
+                            </a>
+                        </div>
                     </div>
-                    <div class="input-group">
-                        <input type="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="input-group">
-                        <input type="text" placeholder="Subject" required>
-                    </div>
-                    <div class="input-group">
-                        <textarea placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
-                </form>
+
+                    <form class="contact-form glass-panel reveal" id="contactForm">
+                        <div class="form-row-2">
+                            <div class="field">
+                                <label for="senderName">Your Name</label>
+                                <input type="text" id="senderName" name="name" placeholder="Alex Rivera" required>
+                            </div>
+                            <div class="field">
+                                <label for="senderEmail">Your Email</label>
+                                <input type="email" id="senderEmail" name="email" placeholder="alex@company.com"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="messageSubject">Subject</label>
+                            <input type="text" id="messageSubject" name="subject"
+                                placeholder="AI Engineer Opportunity / Collaboration" required>
+                            <div class="subject-presets" aria-label="Quick subject templates">
+                                <button type="button" class="preset-btn"
+                                    data-subject="AI Engineer Role Opportunity">AI Engineer Role</button>
+                                <button type="button" class="preset-btn"
+                                    data-subject="AI/ML Project Collaboration">Project Collaboration</button>
+                                <button type="button" class="preset-btn"
+                                    data-subject="Technical Discussion">Technical Chat</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="messageBody">Message</label>
+                                <span class="char-count" id="charCount">0 chars</span>
+                            </div>
+                            <textarea id="messageBody" name="message" rows="5"
+                                placeholder="Hi Karan, I reviewed your AI/ML projects and would love to connect regarding..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <span>Compose in Email Client</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-ghost" id="copyDraftBtn">Copy Message</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </section>
-
     </main>
 
-    <footer id="footer">
-        <div class="footer-content">
-            <div>
-                <h3>Karan's Portfolio</h3>
-                <p class="text-gray">Building digital experiences that matter.</p>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="brand">
+                    <span class="brand-mark">KK</span>
+                    <span class="brand-text">Karan Kumawat</span>
+                </a>
+                <p>B.Tech Computer Science (AI &amp; ML) &middot; Building Computer Vision, Deep Learning &amp; LLM systems.</p>
             </div>
-            <div>
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Socials</h3>
-                <ul>
-                    <li><a href="#">LinkedIn</a></li>
-                    <li><a href="#">GitHub</a></li>
-                    <li><a href="#">Twitter</a></li>
-                    <li><a href="#">Instagram</a></li>
-                </ul>
+
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="https://github.com/Karankumawa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/karan-kumawat-066b9324b" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
-        <div class="footer-rights">
-            Copyright &#169; 2024 karanportfolio.com | All rights reserved.
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Karan Kumawat. Rajsamand, Rajasthan, India.</span>
+            <span class="footer-shortcut">Press <kbd>Ctrl K</kbd> to navigate</span>
         </div>
     </footer>
 
-    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <!-- PROJECT INTERACTIVE CASE STUDY & DEMO MODAL -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow" id="modalDate"></span>
+                    <h2 id="modalTitle">Project Title</h2>
+                </div>
+                <button type="button" class="icon-btn modal-close" id="closeProjectModal" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="projectModalBody">
+                <!-- Populated dynamically by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- RESUME PDF PREVIEW MODAL -->
+    <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">VERIFIED RESUME</span>
+                    <h2 id="resumeModalTitle">Karan Kumawat &mdash; Curriculum Vitae</h2>
+                </div>
+                <div class="modal-header-actions">
+                    <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary">Download
+                        PDF</a>
+                    <button type="button" class="icon-btn modal-close" id="closeResumeModal"
+                        aria-label="Close resume preview">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body resume-modal-body">
+                <iframe src="karankumawat.pdf" title="Karan Kumawat Resume PDF" class="resume-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMAND PALETTE MODAL -->
+    <div class="modal-backdrop cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true"
+        aria-label="Command Palette" aria-hidden="true">
+        <div class="cmd-dialog">
+            <div class="cmd-input-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="cmdInput" placeholder="Type a command or search sections, projects, links..."
+                    autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="script.js"></script>
 </body>
 

@@ -1,19 +1,21 @@
-# Karan's Developer Portfolio
+# Karan Kumawat — AI & ML Engineer Portfolio
 
-A modern, responsive personal portfolio website designed to showcase my web development skills, work experience, and recent projects. Built with clean UI/UX principles in mind.
+An interactive, responsive personal portfolio built with vanilla HTML5, CSS3, and JavaScript, populated directly from Karan Kumawat's resume (`karankumawat.pdf`).
 
-##  Live Demo
-[Click here to view my live portfolio](-------------------)
+## Key Interactive Features
+- **Interactive Neural Mesh Hero**: Mouse-reactive HTML5 Canvas vector network alongside a tabbed Engineer Model Card (`Overview`, `AI Focus`, `Connect`).
+- **Command Palette (`Ctrl+K` / `Cmd+K`)**: Keyboard-driven navigation across sections, project simulators, resume PDF preview, clipboard actions, and theme switching.
+- **Interactive Project Workflow Simulators**:
+  - **ZeaMedic Diagnostics** (`Jan 2026 – March 2026`): Interactive maize leaf condition switcher demonstrating the CNN classification + Generative AI treatment report pipeline.
+  - **AI-Powered Sports Analytics** (`Aug 2025 – Dec 2025`): Interactive tactical pitch visualization with toggleable movement vectors, zone overlays, and match phases.
+  - **Mental Health Prediction** (`June 2025 – July 2025`): Interactive survey sliders showing how inputs move through the Scikit-learn / TensorFlow assessment pipeline.
+- **Career & Education Timeline**: Filterable view covering the **Xebia IT Architects Pvt Ltd** AI/ML Internship (`June 2025 – July 2025`) with an interactive ML lifecycle inspector, plus B.Tech CSE (AI & ML) and Class 12 education.
+- **Interactive Technical Skills Matrix**: Live search, category filters, and a Skill Inspector bar cross-linking skills to projects and experience.
+- **Resume Preview & Download**: Built-in PDF preview modal and one-click download for `karankumawat.pdf`.
+- **Midnight Sapphire & Studio Azure Themes**: Rich navy-indigo-sapphire default palette with a persistent Studio Azure light-theme toggle.
 
-##  Features
-* **Modern & Clean UI:** Designed with a consistent color palette and modern typography (Poppins).
-* **Fully Responsive:** Mobile-first approach ensuring the site looks great on phones, tablets, and desktops.
-* **Interactive Elements:** Smooth scrolling, hover effects, and a dynamic typing animation in the hero section.
-* **Vertical Timeline:** A clean, chronological display of work experience and milestones.
-* **Categorized Skills:** A modern "pill" tag layout for technical expertise.
-
-##  Built With
-* **HTML5:** Semantic structuring.
-* **CSS3:** Custom styling, Flexbox, CSS Grid, and CSS Variables for theming.
-* **JavaScript:** Smooth scrolling and DOM manipulation.
-* **Typed.js:** Library used for the dynamic typing effect in the hero section.
+## Project Structure
+- `index.html` — Semantic page structure, verified resume content, modals, and command palette.
+- `style.css` — Design tokens, dark/light theme variables, responsive layouts, and motion rules.
+- `script.js` — Neural canvas, project demos, skill cross-linking, command palette, and form/copy helpers.
+- `karankumawat.pdf` — Source resume PDF.
