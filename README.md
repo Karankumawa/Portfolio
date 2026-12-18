@@ -15,6 +15,6 @@ An interactive, responsive personal portfolio built with vanilla HTML5, CSS3, an
 
 ## Project Structure
 - `index.html` — Semantic page structure, verified resume content, and interactive modals.
-- `style.css` — Design tokens, clean light-theme styles, responsive layouts, and motion rules.
-- `script.js` — Neural canvas, project demos, skill cross-linking, and form/copy helpers.
+- `css/style.css` — Design tokens, clean light-theme styles, responsive layouts, and motion rules.
+- `js/script.js` — Neural canvas, project demos, skill cross-linking, and form/copy helpers.
 - `karankumawat.pdf` — Source resume PDF.
