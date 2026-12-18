@@ -43,7 +43,7 @@
             </ul>
 
             <div class="nav-actions">
-                <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary nav-resume">
+                <a href="assest/karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary nav-resume">
                     <span>Resume</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -74,7 +74,7 @@
             <a href="#skills" class="mobile-link">Skills</a>
             <a href="#contact" class="mobile-link">Contact</a>
             <div class="mobile-drawer-actions">
-                <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-primary">Download Resume PDF</a>
+                <a href="assest/karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-primary">Download Resume PDF</a>
                 <button type="button" class="btn btn-ghost" id="mobileViewResume">Preview Resume</button>
             </div>
         </div>
@@ -115,7 +115,7 @@
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
-                        <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-secondary">
+                        <a href="assest/karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-secondary">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -373,6 +373,7 @@
                 </div>
 
                 <div class="projects-grid" id="projectsGrid">
+                    <!-- To change any project image, update only the src="..." path on its <img class="project-image"> tag -->
                     <!-- Project 1: ZeaMedic Diagnostics -->
                     <article class="project-card reveal" data-categories="cv genai" data-project-id="zeamedic">
                         <div class="project-visual visual-zeamedic">
@@ -380,34 +381,11 @@
                                 <span class="hud-badge">CNN + GEN-AI</span>
                                 <span class="hud-date">Jan 2026 &ndash; Mar 2026</span>
                             </div>
-                            <!-- Interactive Mini Leaf Scanner Graphic -->
-                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <rect x="16" y="16" width="328" height="138" rx="10" fill="#ffffff"
-                                    stroke="#cbd5e1" />
-                                <!-- Grid lines -->
-                                <path d="M16 62H344M16 108H344M125 16V154M235 16V154" stroke="#f1f5f9" />
-                                <!-- Stylized Maize Leaf -->
-                                <path d="M52 124C72 78 122 48 182 44C160 88 118 122 52 124Z"
-                                    fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="1.8" />
-                                <path d="M56 122C98 92 138 68 176 48" stroke="#10b981" stroke-width="1.2"
-                                    stroke-dasharray="3 3" />
-                                <!-- Detection Box -->
-                                <rect x="96" y="54" width="62" height="46" rx="4" stroke="#2563eb" stroke-width="1.5"
-                                    stroke-dasharray="4 3" />
-                                <circle cx="127" cy="77" r="6" fill="rgba(217,119,6,0.22)" stroke="#d97706"
-                                    stroke-width="1.5" />
-                                <!-- Flow arrows to GenAI Report -->
-                                <path d="M188 85H222" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 3" />
-                                <rect x="228" y="42" width="100" height="86" rx="6" fill="#f8fafc"
-                                    stroke="#cbd5e1" />
-                                <rect x="238" y="54" width="52" height="6" rx="3" fill="#2563eb" />
-                                <rect x="238" y="68" width="78" height="4" rx="2" fill="#94a3b8" />
-                                <rect x="238" y="78" width="68" height="4" rx="2" fill="#cbd5e1" />
-                                <rect x="238" y="92" width="74" height="4" rx="2" fill="#059669" opacity="0.6" />
-                                <rect x="238" y="102" width="60" height="4" rx="2" fill="#059669" opacity="0.4" />
-                                <rect x="238" y="112" width="44" height="6" rx="3" fill="#d97706" opacity="0.7" />
-                            </svg>
+                            <div class="project-media">
+                                <img class="project-image" src="assest/projects/zeamedic.jpg"
+                                    alt="ZeaMedic Diagnostics — AI Leaf Disease Detection System preview"
+                                    loading="lazy">
+                            </div>
                         </div>
 
                         <div class="project-body">
@@ -463,34 +441,11 @@
                                 <span class="hud-badge">CV TRACKING</span>
                                 <span class="hud-date">Aug 2025 &ndash; Dec 2025</span>
                             </div>
-                            <!-- Interactive Pitch Tracking Graphic -->
-                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <rect x="16" y="16" width="328" height="138" rx="10" fill="#ffffff"
-                                    stroke="#cbd5e1" />
-                                <!-- Pitch markings -->
-                                <rect x="34" y="28" width="292" height="114" rx="4" fill="#ecfdf5" stroke="#10b981"
-                                    stroke-opacity="0.45" stroke-width="1.2" />
-                                <line x1="180" y1="28" x2="180" y2="142" stroke="#10b981" stroke-opacity="0.45"
-                                    stroke-width="1.2" />
-                                <circle cx="180" cy="85" r="22" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2" />
-                                <!-- Movement trajectories -->
-                                <path d="M88 64Q122 50 156 68" stroke="#2563eb" stroke-width="1.6"
-                                    stroke-dasharray="4 3" />
-                                <path d="M214 102Q248 90 272 68" stroke="#d97706" stroke-width="1.6"
-                                    stroke-dasharray="4 3" />
-                                <!-- Tracked player nodes -->
-                                <rect x="148" y="57" width="18" height="22" rx="3" stroke="#2563eb" stroke-width="1.6" />
-                                <circle cx="157" cy="68" r="4" fill="#2563eb" />
-                                <rect x="79" y="53" width="18" height="22" rx="3" stroke="#2563eb" stroke-width="1.4"
-                                    opacity="0.7" />
-                                <circle cx="88" cy="64" r="3.5" fill="#2563eb" opacity="0.7" />
-                                <rect x="205" y="91" width="18" height="22" rx="3" stroke="#d97706" stroke-width="1.6" />
-                                <circle cx="214" cy="102" r="4" fill="#d97706" />
-                                <rect x="263" y="57" width="18" height="22" rx="3" stroke="#d97706" stroke-width="1.4"
-                                    opacity="0.7" />
-                                <circle cx="272" cy="68" r="3.5" fill="#d97706" opacity="0.7" />
-                            </svg>
+                            <div class="project-media">
+                                <img class="project-image" src="assest/projects/sports-analytics.jpg"
+                                    alt="AI-Powered Sports Analytics — Tactical Computer Vision and Player Tracking preview"
+                                    loading="lazy">
+                            </div>
                         </div>
 
                         <div class="project-body">
@@ -544,36 +499,11 @@
                                 <span class="hud-badge">STREAMLIT + DL</span>
                                 <span class="hud-date">June 2025 &ndash; July 2025</span>
                             </div>
-                            <!-- Interactive ML Risk Inference Graphic -->
-                            <svg class="project-svg" viewBox="0 0 360 170" fill="none"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <rect x="16" y="16" width="328" height="138" rx="10" fill="#ffffff"
-                                    stroke="#cbd5e1" />
-                                <!-- Input sliders -->
-                                <rect x="36" y="42" width="102" height="14" rx="7" fill="#e2e8f0" />
-                                <rect x="36" y="42" width="68" height="14" rx="7" fill="rgba(37,99,235,0.4)" />
-                                <circle cx="104" cy="49" r="6" fill="#2563eb" />
-                                <rect x="36" y="74" width="102" height="14" rx="7" fill="#e2e8f0" />
-                                <rect x="36" y="74" width="46" height="14" rx="7" fill="rgba(5,150,105,0.4)" />
-                                <circle cx="82" cy="81" r="6" fill="#059669" />
-                                <rect x="36" y="106" width="102" height="14" rx="7" fill="#e2e8f0" />
-                                <rect x="36" y="106" width="84" height="14" rx="7" fill="rgba(217,119,6,0.4)" />
-                                <circle cx="120" cy="113" r="6" fill="#d97706" />
-                                <!-- Neural nodes -->
-                                <circle cx="185" cy="54" r="6" stroke="#2563eb" stroke-width="1.5" />
-                                <circle cx="185" cy="85" r="6" stroke="#2563eb" stroke-width="1.5" />
-                                <circle cx="185" cy="116" r="6" stroke="#2563eb" stroke-width="1.5" />
-                                <path d="M138 49L179 54M138 81L179 85M138 113L179 116M191 54L235 85M191 85L235 85M191 116L235 85"
-                                    stroke="#93c5fd" stroke-width="1.3" />
-                                <!-- Risk gauge card -->
-                                <rect x="235" y="42" width="90" height="86" rx="8" fill="#f8fafc"
-                                    stroke="#cbd5e1" />
-                                <path d="M253 96A27 27 0 0 1 307 96" stroke="#e2e8f0" stroke-width="7"
-                                    stroke-linecap="round" />
-                                <path d="M253 96A27 27 0 0 1 286 70" stroke="#059669" stroke-width="7"
-                                    stroke-linecap="round" />
-                                <rect x="255" y="109" width="50" height="5" rx="2.5" fill="#94a3b8" />
-                            </svg>
+                            <div class="project-media">
+                                <img class="project-image" src="assest/projects/mental-health.jpg"
+                                    alt="Mental Health Prediction — AI Risk Assessment Web Application preview"
+                                    loading="lazy">
+                            </div>
                         </div>
 
                         <div class="project-body">
@@ -855,7 +785,7 @@
                                 rel="noopener noreferrer" class="btn btn-secondary">
                                 LinkedIn &nearr;
                             </a>
-                            <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-ghost">
+                            <a href="assest/karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-ghost">
                                 Resume PDF &darr;
                             </a>
                         </div>
@@ -976,7 +906,7 @@
                     <h2 id="resumeModalTitle">Karan Kumawat &mdash; Curriculum Vitae</h2>
                 </div>
                 <div class="modal-header-actions">
-                    <a href="karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary">Download
+                    <a href="assest/karankumawat.pdf" download="Karan_Kumawat_Resume.pdf" class="btn btn-sm btn-primary">Download
                         PDF</a>
                     <button type="button" class="icon-btn modal-close" id="closeResumeModal"
                         aria-label="Close resume preview">
@@ -989,7 +919,7 @@
                 </div>
             </div>
             <div class="modal-body resume-modal-body">
-                <iframe src="karankumawat.pdf" title="Karan Kumawat Resume PDF" class="resume-frame"></iframe>
+                <iframe src="assest/karankumawat.pdf" title="Karan Kumawat Resume PDF" class="resume-frame"></iframe>
             </div>
         </div>
     </div>

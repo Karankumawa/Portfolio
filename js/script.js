@@ -6,7 +6,7 @@
     'use strict';
 
     // ----------------------------------------------------------------------
-    // 1. Authoritative Resume Data Store (from karankumawat.pdf)
+    // 1. Authoritative Resume Data Store (from assest/karankumawat.pdf)
     // ----------------------------------------------------------------------
     const PROJECTS = {
         zeamedic: {
@@ -836,27 +836,47 @@
         modalDate.textContent = proj.date;
         modalTitle.textContent = `${proj.title} — ${proj.subtitle}`;
 
+        const cardImg = $(`.project-card[data-project-id="${projectId}"] .project-image`);
+        const imgSrc = cardImg ? cardImg.getAttribute('src') : '';
+        const imgAlt = cardImg ? cardImg.getAttribute('alt') : proj.title;
+
         let demoHTML = '';
         if (projectId === 'zeamedic') demoHTML = buildZeaMedicDemo();
         if (projectId === 'sports') demoHTML = buildSportsDemo();
         if (projectId === 'mental') demoHTML = buildMentalDemo();
 
+        const overviewClass = imgSrc ? 'modal-project-overview' : '';
+        const thumbMarkup = imgSrc
+            ? `<div class="modal-project-thumb"><img id="modalProjectImg" src="" alt=""></div>`
+            : '';
+
         projectModalBody.innerHTML = `
-            <div class="tech-pills" style="margin-bottom:16px;">
-                ${proj.stack.map(t => `<span class="tech-pill">${t}</span>`).join('')}
-            </div>
-            <h4 style="margin-bottom:10px;">Verified Resume Highlights</h4>
-            <ul class="project-bullets" style="margin-bottom:18px;">
-                ${proj.bullets.map(b => `<li>${b}</li>`).join('')}
-            </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                    View Repository on GitHub ↗
-                </a>
-                <button type="button" class="btn btn-sm btn-secondary" id="copyRepoBtn">Copy GitHub URL</button>
+            <div class="${overviewClass}">
+                ${thumbMarkup}
+                <div class="modal-project-info">
+                    <div class="tech-pills" style="margin-bottom:14px;">
+                        ${proj.stack.map(t => `<span class="tech-pill">${t}</span>`).join('')}
+                    </div>
+                    <h4 style="margin-bottom:10px;">Verified Resume Highlights</h4>
+                    <ul class="project-bullets" style="margin-bottom:16px;">
+                        ${proj.bullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                            View Repository on GitHub ↗
+                        </a>
+                        <button type="button" class="btn btn-sm btn-secondary" id="copyRepoBtn">Copy GitHub URL</button>
+                    </div>
+                </div>
             </div>
             ${demoHTML}
         `;
+
+        const modalProjectImg = $('#modalProjectImg');
+        if (modalProjectImg && imgSrc) {
+            modalProjectImg.src = imgSrc;
+            modalProjectImg.alt = imgAlt || proj.title;
+        }
 
         const copyRepoBtn = $('#copyRepoBtn');
         if (copyRepoBtn) {
