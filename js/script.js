@@ -477,33 +477,20 @@
     });
 
     // ----------------------------------------------------------------------
-    // 11. Interactive Skills Filter, Search & Cross-Linker
+    // 11. Interactive Skills Filter & Cross-Linker
     // ----------------------------------------------------------------------
     const skillCatBtns = $$('[data-skill-cat]');
     const skillGroups = $$('.skill-group');
     const skillChips = $$('.skill-chip');
-    const skillSearch = $('#skillSearch');
     const inspectorText = $('#skillInspectorText');
     const inspectorLinks = $('#skillInspectorLinks');
 
     let activeSkillCat = 'all';
 
     function applySkillFilters() {
-        const query = (skillSearch ? skillSearch.value : '').trim().toLowerCase();
-
         skillGroups.forEach(group => {
             const matchesCat = activeSkillCat === 'all' || group.dataset.cat === activeSkillCat;
-            const chips = $$('.skill-chip', group);
-            let groupHasMatch = false;
-
-            chips.forEach(chip => {
-                const name = chip.dataset.skill.toLowerCase();
-                const matchesSearch = !query || name.includes(query);
-                chip.classList.toggle('dimmed', !matchesSearch);
-                if (matchesSearch) groupHasMatch = true;
-            });
-
-            group.classList.toggle('hidden-card', !matchesCat || (query && !groupHasMatch));
+            group.classList.toggle('hidden-card', !matchesCat);
         });
     }
 
@@ -514,10 +501,6 @@
             applySkillFilters();
         });
     });
-
-    if (skillSearch) {
-        skillSearch.addEventListener('input', applySkillFilters);
-    }
 
     skillChips.forEach(chip => {
         chip.addEventListener('click', () => {
@@ -945,117 +928,10 @@
     });
 
     // ----------------------------------------------------------------------
-    // 14. Command Palette (Ctrl+K / Cmd+K)
+    // 14. Modal Escape Handler
     // ----------------------------------------------------------------------
-    const cmdModal = $('#cmdModal');
-    const cmdInput = $('#cmdInput');
-    const cmdList = $('#cmdList');
-    const openCmdBtn = $('#openCmdPalette');
-    const cardCmdBtn = $('#cardCmdBtn');
-
-    const COMMANDS = [
-        { title: 'Go to About & Summary', cat: 'Section', run: () => location.assign('#about') },
-        { title: 'Go to Key AI Projects', cat: 'Section', run: () => location.assign('#projects') },
-        { title: 'Go to Work Experience', cat: 'Section', run: () => location.assign('#experience') },
-        { title: 'Go to Academic Education', cat: 'Section', run: () => location.assign('#education') },
-        { title: 'Go to Technical Skills', cat: 'Section', run: () => location.assign('#skills') },
-        { title: 'Go to Contact', cat: 'Section', run: () => location.assign('#contact') },
-        { title: 'Launch ZeaMedic Diagnostics Demo', cat: 'Interactive Demo', run: () => openProjectModal('zeamedic') },
-        { title: 'Launch AI-Powered Sports Analytics Demo', cat: 'Interactive Demo', run: () => openProjectModal('sports') },
-        { title: 'Launch Mental Health Prediction Demo', cat: 'Interactive Demo', run: () => openProjectModal('mental') },
-        { title: 'Preview Resume PDF (karankumawat.pdf)', cat: 'Resume', run: () => openResumeModal() },
-        { title: 'Copy Email (karankumawat640@gmail.com)', cat: 'Contact', run: () => copyToClipboard('karankumawat640@gmail.com', 'Email address') },
-        { title: 'Copy Phone (+91 6376893780)', cat: 'Contact', run: () => copyToClipboard('+91 6376893780', 'Phone number') },
-        { title: 'Open GitHub Profile (Karankumawa)', cat: 'External', run: () => window.open('https://github.com/Karankumawa', '_blank', 'noopener,noreferrer') },
-        { title: 'Open LinkedIn Profile', cat: 'External', run: () => window.open('https://www.linkedin.com/in/karan-kumawat-066b9324b', '_blank', 'noopener,noreferrer') }
-    ];
-
-    let filteredCommands = COMMANDS.slice();
-    let selectedCmdIdx = 0;
-
-    function renderCommands() {
-        if (!cmdList) return;
-        cmdList.innerHTML = '';
-        if (filteredCommands.length === 0) {
-            const empty = document.createElement('li');
-            empty.className = 'cmd-item';
-            empty.textContent = 'No matching commands found.';
-            cmdList.appendChild(empty);
-            return;
-        }
-        filteredCommands.forEach((cmd, idx) => {
-            const li = document.createElement('li');
-            li.className = `cmd-item${idx === selectedCmdIdx ? ' selected' : ''}`;
-            li.setAttribute('role', 'option');
-            li.innerHTML = `<span>${cmd.title}</span><span class="cmd-item-cat">${cmd.cat}</span>`;
-            li.addEventListener('click', () => {
-                closeModal(cmdModal);
-                cmd.run();
-            });
-            cmdList.appendChild(li);
-        });
-    }
-
-    function openCmdPalette() {
-        if (!cmdModal) return;
-        cmdModal.classList.add('open');
-        cmdModal.setAttribute('aria-hidden', 'false');
-        if (cmdInput) {
-            cmdInput.value = '';
-            filteredCommands = COMMANDS.slice();
-            selectedCmdIdx = 0;
-            renderCommands();
-            setTimeout(() => cmdInput.focus(), 20);
-        }
-    }
-
-    if (openCmdBtn) openCmdBtn.addEventListener('click', openCmdPalette);
-    if (cardCmdBtn) cardCmdBtn.addEventListener('click', openCmdPalette);
-
-    if (cmdModal) {
-        cmdModal.addEventListener('click', (e) => {
-            if (e.target === cmdModal) closeModal(cmdModal);
-        });
-    }
-
-    if (cmdInput) {
-        cmdInput.addEventListener('input', () => {
-            const q = cmdInput.value.trim().toLowerCase();
-            filteredCommands = COMMANDS.filter(c =>
-                c.title.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)
-            );
-            selectedCmdIdx = 0;
-            renderCommands();
-        });
-
-        cmdInput.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                selectedCmdIdx = (selectedCmdIdx + 1) % Math.max(1, filteredCommands.length);
-                renderCommands();
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                selectedCmdIdx = (selectedCmdIdx - 1 + Math.max(1, filteredCommands.length)) % Math.max(1, filteredCommands.length);
-                renderCommands();
-            } else if (e.key === 'Enter' && filteredCommands[selectedCmdIdx]) {
-                e.preventDefault();
-                const chosen = filteredCommands[selectedCmdIdx];
-                closeModal(cmdModal);
-                chosen.run();
-            }
-        });
-    }
-
     document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            if (cmdModal && cmdModal.classList.contains('open')) {
-                closeModal(cmdModal);
-            } else {
-                openCmdPalette();
-            }
-        } else if (e.key === 'Escape') {
-            closeModal(cmdModal);
+        if (e.key === 'Escape') {
             closeModal(projectModal);
             closeModal(resumeModal);
         }
